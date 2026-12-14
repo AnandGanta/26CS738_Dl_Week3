@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\definecolor{amritamaroon}{RGB}{128,0,32}
+\hypersetup{colorlinks=true,linkcolor=amritamaroon,urlcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small 26CS738 -- Deep Learning}
+\rhead{\small Week 3 Laboratory}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\titleformat{\section}{\large\bfseries\color{amritamaroon}}{\thesection}{0.7em}{}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{amritamaroon} AMRITA VISHWA VIDYAPEETHAM}\\[3pt]
+{\normalsize Amrita School of Computing -- Coimbatore}\\[7pt]
+{\large\bfseries M.Tech. Computer Science and Engineering}\\
+{\large\bfseries Course Code: 26CS738 \quad | \quad Deep Learning}\\[9pt]
+\rule{\textwidth}{0.8pt}\\[6pt]
+{\LARGE\bfseries Laboratory Exercise -- Week 3}\\[4pt]
+{\large\bfseries Beyond the Perceptron: Learning, Decision Boundaries and Framework Comparison}\\[6pt]
+\rule{\textwidth}{0.8pt}
+\end{center}
+
+\section{Aim}
+To implement and investigate the classical Perceptron using Scikit-learn, TensorFlow/Keras, and PyTorch, and analyse decision boundaries, linear separability, convergence, robustness, and the limitations of a single-layer Perceptron.
+
+\section{Learning Outcomes}
+After completing this exercise, students should be able to:
+\begin{enumerate}
+\item Implement the classical Perceptron using three frameworks.
+\item Explain the Perceptron decision function and learning rule.
+\item Visualise and interpret linear decision boundaries.
+\item Investigate linear separability and convergence behaviour.
+\item Demonstrate why a single Perceptron cannot correctly classify XOR.
+\item Analyse learning rate, epochs, feature scaling, noise, and class imbalance.
+\item Compare implementations while accounting for framework-specific differences.
+\end{enumerate}
+
+\section{Mathematical Background}
+For binary labels \(y^{(i)}\in\{-1,+1\}\), the Perceptron computes
+\[
+z^{(i)}=\mathbf{w}^{T}\mathbf{x}^{(i)}+b.
+\]
+It predicts \(+1\) when \(z^{(i)}>0\), and \(-1\) when \(z^{(i)}<0\). The decision boundary is
+\[
+\mathbf{w}^{T}\mathbf{x}+b=0.
+\]
+For a misclassified observation, the classical update is
+\[
+\mathbf{w}\leftarrow\mathbf{w}+\eta y^{(i)}\mathbf{x}^{(i)},\qquad
+b\leftarrow b+\eta y^{(i)},
+\]
+where \(\eta\) is the learning rate. The convergence guarantee applies when the training data are linearly separable and the standard update procedure is used.
+
+\section{Task 1: Perceptron Across Three Frameworks}
+Generate or select a two-dimensional, linearly separable binary dataset. Document its source or generation procedure and use the same observations for all implementations.
+\begin{enumerate}
+\item Train using \texttt{sklearn.linear\_model.Perceptron}.
+\item Implement the classical update rule in TensorFlow/Keras using a single linear layer and a custom training loop.
+\item Implement the same update rule in PyTorch using \texttt{torch.nn.Linear} and a custom training loop.
+\item Use consistent train/test observations, label conventions, preprocessing, and metrics.
+\item Report accuracy, precision, recall, F1-score, learned weights and bias, stopping condition, and epochs/passes.
+\end{enumerate}
+\textbf{Important:} TensorFlow and PyTorch implementations must apply the classical Perceptron update rule. A sigmoid output trained with binary cross-entropy and Adam is a different training formulation.
+
+\section{Task 2: Decision-Boundary Investigation}
+\begin{enumerate}
+\item Plot the observations and learned decision boundary for each framework.
+\item Investigate different initial weights, learning rates, epoch limits, sample orders, and feature scaling.
+\item Compare decision boundaries and evaluation metrics.
+\item Explain whether different weights and biases can represent the same decision boundary or equivalent classifications.
+\end{enumerate}
+
+\section{Task 3: The XOR Challenge}
+Use the XOR observations:
+\[
+\begin{array}{c|c|c}
+x_1&x_2&y\\\hline
+0&0&0\\
+0&1&1\\
+1&0&1\\
+1&1&0
+\end{array}
+\]
+\begin{enumerate}
+\item Train all three Perceptron implementations on XOR.
+\item Analyse the resulting decision boundary, predictions, and training accuracy.
+\item Investigate whether changing the learning rate or increasing epochs resolves the limitation.
+\item Explain mathematically why a single linear decision boundary cannot correctly classify all four observations.
+\end{enumerate}
+\textbf{Advanced extension:} Investigate \(\phi(x_1,x_2)=[x_1,x_2,x_1x_2]^T\) and determine whether the transformed observations can be linearly separated.
+
+\section{Task 4: Robustness and Convergence}
+Construct controlled datasets representing:
+\begin{itemize}
+\item clearly linearly separable classes;
+\item linearly separable classes with a small margin;
+\item noisy or overlapping classes;
+\item features with substantially different numerical scales; and
+\item imbalanced class distributions.
+\end{itemize}
+Investigate learning rate, epoch limit, standardisation, noise, and class imbalance. Record convergence behaviour where applicable and compare accuracy with precision, recall, and F1-score. Explain why the classical Perceptron may fail to converge on non-linearly separable data.
+
+\section{Task 5: Multiclass Perceptron (Advanced)}
+Use a three-class dataset in two-dimensional feature space.
+\begin{enumerate}
+\item Implement a suitable multiclass strategy, such as One-vs-Rest, in Scikit-learn.
+\item Extend TensorFlow and PyTorch to multiple output units with a documented winner-takes-all prediction rule.
+\item Visualise decision regions, report multiclass metrics, and discuss overlapping classes.
+\end{enumerate}
+
+\section{Task 6: Reproducibility and Framework Comparison (Advanced)}
+Document dataset, split, preprocessing, label convention, initialisation, learning rate, sample order, epoch limit, and stopping criterion. Compare learned parameters, convergence, predictions, and metrics. Explain why exact weights need not match across frameworks.
+
+\section{Experimental Analysis and Discussion}
+Address the following:
+\begin{enumerate}
+\item What condition defines a correctly classified observation?
+\item What is the geometric meaning of the weight vector?
+\item Why can different parameter vectors represent the same decision boundary?
+\item Why does a single Perceptron fail on XOR?
+\item Does increasing epochs guarantee convergence on non-linearly separable data?
+\item How do feature scaling and sample order influence training?
+\item Why is accuracy alone insufficient for imbalanced data?
+\item What explains differences across frameworks?
+\item How does the XOR limitation motivate multilayer networks?
+\end{enumerate}
+
+\section{Expected Deliverables}
+Submit an individual, executed Jupyter Notebook containing:
+\begin{itemize}
+\item Scikit-learn, TensorFlow/Keras, and PyTorch implementations;
+\item dataset descriptions and experimental configurations;
+\item decision-boundary visualisations;
+\item XOR experiment and mathematical interpretation;
+\item robustness and convergence experiments;
+\item evaluation metrics, comparative tables, observations, limitations, and conclusions.
+\end{itemize}
+Tasks 1--4 form the core exercise. Tasks 5--6 are advanced extensions and may be completed as directed by the instructor.
+
+\section{Implementation and Experimental Requirements}
+Use the same data and consistent experimental conditions wherever possible. Document differences in initialisation, sample order, stopping criteria, or framework defaults. Do not assume identical weights must be obtained. Distinguish training convergence from generalisation performance.
+
+\section{GitHub Submission Requirements}
+\begin{enumerate}
+\item Fork the instructor's Week 3 repository.
+\item Clone your fork and create a directory under \texttt{submissions/} using your university roll number.
+\item Save the notebook as \texttt{Lab\_03.ipynb} and include a student-level \texttt{README.md}.
+\item Commit and push your work to your fork.
+\item Create a pull request to the instructor's original repository and complete the pull-request template.
+\item Use the title format: \texttt{ROLL\_NUMBER -- Lab 03 -- Beyond the Perceptron}.
+\item Ensure that the pull request contains only your own submission files.
+\end{enumerate}
+The submission is complete only after the pull request has been reviewed and accepted.
+
+\section{Responsible Use of AI Coding Assistants}
+AI coding assistants may be used for implementation support, debugging, and experimentation. Students remain responsible for understanding and validating all submitted code. Verify that the required implementations follow the classical Perceptron update rule. Disclose significant AI assistance in the student-level README and pull-request description. Students must be prepared to explain their mathematical reasoning, code, experimental design, and findings.
+
+\vspace{8pt}
+\begin{center}
+\rule{0.8\textwidth}{0.5pt}\\[5pt]
+\textbf{Individual Exercise:} Each student must complete and submit their own implementation and analysis.
+\end{center}
+\end{document}
